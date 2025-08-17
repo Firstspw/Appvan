@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="db.sqlite" readonly="0" foreign_keys="1" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="1000" synchronous="2"/><attached/><window><main_tabs open="structure browser pragmas query" current="1"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="100"/><column_width id="3" width="2611"/><column_width id="4" width="0"/><expanded_item id="0" parent="1"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><table title="messages" custom_title="0" dock_id="2" table="4,8:mainmessages"/><dock_state state="000000ff00000000fd0000000100000002000002f2000002a6fc0100000002fb000000160064006f0063006b00420072006f00770073006500310100000000000002f20000000000000000fb000000160064006f0063006b00420072006f00770073006500320100000000000002f20000011800ffffff000002580000000000000004000000040000000800000008fc00000000"/><default_encoding codec=""/><browse_table_settings><table schema="main" name="driver_students" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort><column index="1" mode="0"/></sort><column_widths><column index="1" value="60"/><column index="2" value="70"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="friends" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="52"/><column index="2" value="61"/><column index="3" value="43"/><column index="4" value="68"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="messages" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="29"/><column index="2" value="65"/><column index="3" value="72"/><column index="4" value="31"/><column index="5" value="51"/><column index="6" value="33"/><column index="7" value="68"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="sqlite_sequence" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="39"/><column index="2" value="29"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table></browse_table_settings></tab_browse><tab_sql><sql name="SQL 1*">-- สร้างตารางผู้ใช้
+
+CREATE TABLE IF NOT EXISTS users (
+
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+    username TEXT UNIQUE NOT NULL,
+
+    password TEXT NOT NULL,
+
+    role TEXT NOT NULL CHECK (role IN ('teacher', 'parent', 'driver')),
+
+    name TEXT NOT NULL,
+
+    phone TEXT,
+
+    address TEXT,
+
+    avatar TEXT,
+
+    van_number TEXT,
+
+    van_route TEXT,
+
+    school TEXT,
+
+    grade TEXT,
+
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+
+);
+
+
+
+-- ตารางนักเรียน
+
+CREATE TABLE IF NOT EXISTS students (
+
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+    name TEXT NOT NULL,
+
+    school TEXT NOT NULL,
+
+    grade TEXT NOT NULL,
+
+    image TEXT,
+
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+
+);
+
+
+
+-- ตารางความสัมพันธ์ระหว่างผู้ปกครองกับนักเรียน
+
+CREATE TABLE IF NOT EXISTS parent_students (
+
+    parent_id INTEGER NOT NULL,
+
+    student_id INTEGER NOT NULL,
+
+    relationship TEXT,
+
+    PRIMARY KEY (parent_id, student_id),
+
+    FOREIGN KEY (parent_id) REFERENCES users(id),
+
+    FOREIGN KEY (student_id) REFERENCES students(id)
+
+);
+
+
+
+-- ตารางความสัมพันธ์ระหว่างคนขับรถกับนักเรียน
+
+CREATE TABLE IF NOT EXISTS driver_students (
+
+    driver_id INTEGER NOT NULL,
+
+    student_id INTEGER NOT NULL,
+
+    PRIMARY KEY (driver_id, student_id),
+
+    FOREIGN KEY (driver_id) REFERENCES users(id),
+
+    FOREIGN KEY (student_id) REFERENCES students(id)
+
+);
+
+
+
+-- ตารางสถานะนักเรียน
+
+CREATE TABLE IF NOT EXISTS student_status (
+
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+    student_id INTEGER NOT NULL,
+
+    status TEXT NOT NULL CHECK (status IN ('present', 'absent', 'late')),
+
+    arrived BOOLEAN DEFAULT 0,
+
+    time TEXT,
+
+    date DATE DEFAULT CURRENT_DATE,
+
+    updated_by INTEGER,
+
+    FOREIGN KEY (student_id) REFERENCES students(id),
+
+    FOREIGN KEY (updated_by) REFERENCES users(id)
+
+);
+
+
+
+-- ตารางเพื่อน
+
+CREATE TABLE IF NOT EXISTS friends (
+
+    user_id INTEGER NOT NULL,
+
+    friend_id INTEGER NOT NULL,
+
+    status TEXT NOT NULL CHECK (status IN ('pending', 'accepted', 'rejected')),
+
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    PRIMARY KEY (user_id, friend_id),
+
+    FOREIGN KEY (user_id) REFERENCES users(id),
+
+    FOREIGN KEY (friend_id) REFERENCES users(id)
+
+);
+
+
+
+-- ตารางข้อความ
+
+CREATE TABLE IF NOT EXISTS messages (
+
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+    sender_id INTEGER NOT NULL,
+
+    receiver_id INTEGER NOT NULL,
+
+    title TEXT NOT NULL,
+
+    content TEXT NOT NULL,
+
+    read BOOLEAN DEFAULT 0,
+
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (sender_id) REFERENCES users(id),
+
+    FOREIGN KEY (receiver_id) REFERENCES users(id)
+
+);
+
+
+
+-- ตารางรถโรงเรียน
+
+CREATE TABLE IF NOT EXISTS vans (
+
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+    number TEXT NOT NULL,
+
+    route TEXT NOT NULL,
+
+    driver_id INTEGER,
+
+    current_lat REAL,
+
+    current_lng REAL,
+
+    FOREIGN KEY (driver_id) REFERENCES users(id)
+
+);
+
+
+
+-- ตารางการเชิญ
+
+CREATE TABLE IF NOT EXISTS invitations (
+
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+    van_id INTEGER NOT NULL,
+
+    sender_id INTEGER NOT NULL,
+
+    receiver_id INTEGER NOT NULL,
+
+    status TEXT NOT NULL CHECK (status IN ('pending', 'accepted', 'rejected')),
+
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (van_id) REFERENCES vans(id),
+
+    FOREIGN KEY (sender_id) REFERENCES users(id),
+
+    FOREIGN KEY (receiver_id) REFERENCES users(id)
+
+);</sql><current_tab id="0"/></tab_sql></sqlb_project>

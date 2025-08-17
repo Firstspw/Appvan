@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Van Kid - สมัครสมาชิก</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div id="login-screen">
+            <header>
+                <div class="logo">Smart Van Kid</div>
+            </header>
+
+            <div class="login-container">
+                <h2 class="login-title">สมัครสมาชิก</h2>
+                <div class="form-group">
+                    <label for="reg-username">ชื่อผู้ใช้</label>
+                    <input type="text" id="reg-username" placeholder="กรอกชื่อผู้ใช้">
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">รหัสผ่าน</label>
+                    <input type="password" id="reg-password" placeholder="กรอกรหัสผ่าน">
+                </div>
+                <div class="form-group">
+                    <label for="reg-name">ชื่อ-นามสกุล</label>
+                    <input type="text" id="reg-name" placeholder="กรอกชื่อ-นามสกุล">
+                </div>
+                <div class="form-group">
+                    <label for="reg-role">บทบาทของคุณ</label>
+                    <select id="reg-role">
+                        <option value="teacher">คุณครู</option>
+                        <option value="parent">ผู้ปกครอง</option>
+                        <option value="driver">คนขับรถ</option>
+                    </select>
+                </div>
+                <div class="form-group" id="reg-phone-group">
+                    <label for="reg-phone">เบอร์โทรศัพท์</label>
+                    <input type="text" id="reg-phone" placeholder="กรอกเบอร์โทรศัพท์">
+                </div>
+                <div class="form-group" id="reg-school-group" style="display: none;">
+                    <label for="reg-school">โรงเรียน</label>
+                    <input type="text" id="reg-school" placeholder="กรอกชื่อโรงเรียน">
+                </div>
+                <div class="form-group" id="reg-grade-group" style="display: none;">
+                    <label for="reg-grade">ระดับชั้น</label>
+                    <input type="text" id="reg-grade" placeholder="กรอกระดับชั้น">
+                </div>
+                <button class="login-btn" onclick="register()">สมัครสมาชิก</button>
+                <p style="text-align: center; margin-top: 1rem;">
+                    มีบัญชีอยู่แล้ว? <a href="login.html">เข้าสู่ระบบ</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ฟังก์ชันแสดง/ซ่อนฟิลด์ตามบทบาท
+        document.getElementById('reg-role').addEventListener('change', function() {
+            const role = this.value;
+            document.getElementById('reg-school-group').style.display = role === 'teacher' ? 'block' : 'none';
+            document.getElementById('reg-grade-group').style.display = role === 'teacher' ? 'block' : 'none';
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

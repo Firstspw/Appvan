@@ -1,0 +1,790 @@
+:root {
+    --primary-color: #4CAF50;
+    --secondary-color: #2E7D32;
+    --accent-color: #8BC34A;
+    --text-color: #333;
+    --light-gray: #f5f5f5;
+    --medium-gray: #e0e0e0;
+    --dark-gray: #757575;
+    --white: #ffffff;
+    --absent-color: #F44336;
+    --late-color: #FFC107;
+    --arrived-color: #2196F3;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--light-gray);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 100%;
+    padding: 0;
+    margin: 0 auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header Styles */
+header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 1rem;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* เพิ่มสไตล์สำหรับหน้า Login และ Register */
+.login-container {
+    max-width: 400px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.login-title {
+    text-align: center;
+    color: #333;
+    margin-bottom: 1.5rem;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 0.75rem;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 1rem;
+}
+
+.login-btn:hover {
+    background-color: #45a049;
+}
+
+/* สไตล์สำหรับลิงก์ */
+a {
+    color: #4CAF50;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+/* Login Styles */
+.login-container {
+    max-width: 400px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background-color: var(--white);
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.login-title {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: var(--secondary-color);
+}
+
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid var(--medium-gray);
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 0.8rem;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-top: 1rem;
+}
+
+.login-btn:hover {
+    background-color: var(--secondary-color);
+}
+
+/* Main App Styles */
+#main-app {
+    display: none;
+}
+
+/* ขนาดปกติ */
+#van-map-iframe {
+    width: 100%;
+    height: 300px;
+    border: 0;
+    border-radius: 8px;
+    transition: height 0.3s ease;
+}
+
+/* ขนาดขยาย */
+#van-map-iframe.map-expanded {
+    height: 500px;
+}
+
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background-color: var(--primary-color);
+    color: white;
+    flex-wrap: wrap;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.user-role {
+    background-color: var(--white);
+    color: var(--primary-color);
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    margin-left: 1rem;
+    font-weight: bold;
+}
+
+.logout-btn {
+    background-color: transparent;
+    color: white;
+    border: 1px solid white;
+    border-radius: 4px;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+}
+
+.logout-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Dashboard Styles */
+.dashboard {
+    padding: 1rem;
+}
+
+.card {
+    background-color: var(--white);
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.card-title {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: var(--secondary-color);
+    border-bottom: 1px solid var(--medium-gray);
+    padding-bottom: 0.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.refresh-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 0.3rem 0.8rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+#van-map {
+    width: 100%;
+    height: 300px;
+    border-radius: 8px;
+}
+
+
+/* Status Table Styles */
+.status-table,
+.weekly-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.status-table th,
+.status-table td,
+.weekly-table th,
+.weekly-table td {
+    padding: 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid var(--medium-gray);
+}
+
+.status-table th {
+    background-color: var(--light-gray);
+    font-weight: 500;
+}
+
+.status-table tr:hover {
+    background-color: var(--light-gray);
+}
+
+.present {
+    color: var(--primary-color);
+    font-weight: 500;
+}
+
+.absent {
+    color: var(--absent-color);
+    font-weight: 500;
+}
+
+.late {
+    color: var(--late-color);
+    font-weight: 500;
+}
+
+.arrived {
+    color: var(--arrived-color);
+    font-weight: 500;
+}
+
+/* Badges */
+.status-badge {
+    display: inline-block;
+    padding: 0.3rem 0.6rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.badge-present {
+    background-color: rgba(76, 175, 80, 0.1);
+    color: var(--primary-color);
+}
+
+.badge-absent {
+    background-color: rgba(244, 67, 54, 0.1);
+    color: var(--absent-color);
+}
+
+.badge-late {
+    background-color: rgba(255, 193, 7, 0.1);
+    color: var(--late-color);
+}
+
+.badge-arrived {
+    background-color: rgba(33, 150, 243, 0.1);
+    color: var(--arrived-color);
+}
+
+/* Weekly Summary */
+.weekly-table th {
+    background-color: var(--light-gray);
+    font-weight: 500;
+    text-align: center;
+}
+
+.day-present {
+    background-color: rgba(76, 175, 80, 0.1);
+    color: var(--primary-color);
+}
+
+.day-absent {
+    background-color: rgba(244, 67, 54, 0.1);
+    color: var(--absent-color);
+}
+
+.day-late {
+    background-color: rgba(255, 193, 7, 0.1);
+    color: var(--late-color);
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: var(--white);
+    border-radius: 8px;
+    width: 90%;
+    max-width: 800px;
+    max-height: 80vh;
+    overflow-y: auto;
+    padding: 1.5rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--medium-gray);
+}
+
+.modal-title {
+    font-size: 1.3rem;
+    color: var(--secondary-color);
+    margin: 0;
+}
+
+.close-modal {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--dark-gray);
+}
+
+.friend-item,
+.friend-result-item,
+.student-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem;
+    border-bottom: 1px solid var(--medium-gray);
+}
+
+.friend-info,
+.student-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.friend-avatar,
+.student-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.student-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* Image Preview */
+#student-image-preview img {
+    max-width: 100px;
+    max-height: 100px;
+    margin-top: 0.5rem;
+    border-radius: 4px;
+}
+
+/* Modal Content Scroll */
+.modal-content {
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background-color: var(--primary-color);
+    color: white;
+    flex-wrap: wrap;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    cursor: pointer;
+    border: 2px solid white;
+}
+
+.friend-btn {
+    background: none;
+    border: none;
+    position: relative;
+    cursor: pointer;
+}
+
+.friend-btn img {
+    width: 24px;
+    height: 24px;
+}
+
+.request-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: var(--absent-color);
+    color: white;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Profile Modal Styles */
+.profile-content {
+    padding: 1rem;
+}
+
+.profile-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.profile-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 1rem;
+    display: block;
+    border: 3px solid var(--primary-color);
+}
+
+.profile-section {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--medium-gray);
+}
+
+.small-btn {
+    padding: 0.5rem 1rem;
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+}
+
+/* Student Item in Profile */
+.student-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--light-gray);
+}
+
+.student-item img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* เพิ่มสไตล์สำหรับหน้าเลือกเส้นทางหลัก */
+.route-options {
+    display: flex;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.route-card {
+    background-color: var(--white);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    padding: 1.5rem;
+    width: 100%;
+    max-width: 600px;
+}
+
+.route-card h3 {
+    text-align: center;
+    color: var(--secondary-color);
+    margin-bottom: 1.5rem;
+}
+
+.route-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+}
+
+.route-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background-color: var(--light-gray);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-height: 120px;
+}
+
+.route-btn:hover {
+    background-color: var(--accent-color);
+    color: white;
+    transform: translateY(-3px);
+}
+
+.route-btn img {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 0.5rem;
+}
+
+.route-btn span {
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+/* ปรับปรุงสไตล์ปุ่มทั่วไป */
+button {
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ปรับปรุงการแสดงผลรูปภาพ */
+.user-avatar,
+.profile-avatar,
+.student-avatar,
+.friend-avatar {
+    object-fit: cover;
+    background-color: var(--medium-gray);
+}
+
+.back-btn {
+    background-color: #f0f0f0;
+    color: #333;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-bottom: 16px;
+    font-size: 14px;
+}
+
+.back-btn:hover {
+    background-color: #e0e0e0;
+}
+
+.mail-btn {
+    position: relative;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.mail-icon {
+    width: 40px;
+    height: 40px;
+}
+
+.badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: red;
+    color: white;
+    border-radius: 50%;
+    padding: 2px 5px;
+    font-size: 12px;
+}
+
+.badge.hidden {
+    display: none;
+}
+
+
+/* ปรับปรุงการแสดงผลบนมือถือ */
+@media (max-width: 768px) {
+    .route-buttons {
+        grid-template-columns: 1fr;
+    }
+
+    .route-btn {
+        min-height: 100px;
+    }
+
+    .route-btn img {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .header-actions {
+        gap: 0.5rem;
+    }
+
+    .user-avatar {
+        width: 36px;
+        height: 36px;
+    }
+
+    .friend-btn img {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+@media (max-width: 1024px) {
+    body {
+        font-size: 15px;
+    }
+
+    .card {
+        padding: 12px;
+    }
+
+    .card-title {
+        font-size: 1.1em;
+    }
+
+    .refresh-btn {
+        font-size: 0.9em;
+        padding: 6px 10px;
+    }
+}
+
+/* สำหรับมือถือจอเล็ก */
+@media (max-width: 768px) {
+
+    /* ให้ตารางเลื่อนได้ในแนวนอน */
+    .status-table,
+    .weekly-table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .status-table table,
+    .weekly-table table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .status-table th,
+    .status-table td,
+    .weekly-table th,
+    .weekly-table td {
+        padding: 8px;
+        font-size: 0.85em;
+    }
+
+    /* ปุ่มขยายเต็มความกว้าง */
+    button,
+    .refresh-btn,
+    .update-btn {
+        width: 100%;
+        box-sizing: border-box;
+        margin-top: 5px;
+    }
+
+    /* modal เต็มจอบนมือถือ */
+    #weeklyReportModal .modal-content,
+    #updateStatusModal .modal-content {
+        width: 95%;
+        margin: auto;
+        font-size: 0.9em;
+    }
+}
+
+/* สำหรับมือถือจอเล็กมาก (เช่น 375px) */
+@media (max-width: 480px) {
+    .card-title {
+        font-size: 1em;
+    }
+
+    .refresh-btn {
+        font-size: 0.85em;
+        padding: 5px 8px;
+    }
+}

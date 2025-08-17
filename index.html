@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+    <title>Smart Van Kid</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Main App -->
+        <div id="main-app">
+            <div class="app-header">
+                <div class="user-info">
+                    <div class="logo">Smart Van Kid</div>
+                    <div class="user-role" id="current-role">คุณครู</div>
+                </div>
+                <div class="header-actions">
+                    <!-- ปุ่มกล่องจดหมาย -->
+                    <button class="mail-btn" onclick="openMailbox()">
+                        <img src="image/mail.png" alt="กล่องจดหมาย" class="mail-icon">
+                        <span id="mail-badge" class="badge hidden">0</span>
+                    </button>
+
+                    <!-- เพิ่มปุ่มโปรไฟล์ -->
+                    <button class="profile-btn" onclick="showProfile()">
+                        <img src="image/profile.png" id="user-avatar" class="user-avatar">
+                    </button>
+                    <button class="logout-btn" onclick="logout()">ออกจากระบบ</button>
+                </div>
+            </div>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard" id="dashboard">
+                <!-- Content will be loaded based on role -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Weekly Report Modal -->
+    <div class="modal" id="weeklyReportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">สรุปการขึ้นรถรายสัปดาห์</h3>
+                <button class="close-modal" onclick="closeModal()">&times;</button>
+            </div>
+            <div id="weekly-report-content">
+                <!-- Content will be loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Status Update Modal (Driver) -->
+    <div class="modal" id="updateStatusModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">อัปเดตสถานะนักเรียน</h3>
+                <button class="close-modal" onclick="closeUpdateModal()">&times;</button>
+            </div>
+            <div class="form-group">
+                <label for="update-status-select">สถานะ</label>
+                <select id="update-status-select" class="form-control">
+                    <option value="present">มา</option>
+                    <option value="absent">ลา</option>
+                    <option value="late">สาย</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" id="update-arrived-checkbox">
+                    ถึงโรงเรียนแล้ว
+                </label>
+            </div>
+            <button class="login-btn" onclick="confirmStatusUpdate()">ยืนยัน</button>
+        </div>
+    </div>
+
+    <!-- Friend Management Modal -->
+    <div class="modal" id="friendManagementModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">จัดการเพื่อน</h3>
+                <button class="close-modal" onclick="closeFriendManagementModal()">&times;</button>
+            </div>
+            <div class="form-group">
+                <input type="text" id="friend-search" placeholder="ค้นหาด้วยชื่อหรือรหัสบัญชี">
+                <button class="login-btn" onclick="searchFriend()">ค้นหา</button>
+            </div>
+            <div id="friend-search-results">
+                <!-- ผลลัพธ์การค้นหาเพื่อน -->
+            </div>
+            <div id="friend-list">
+                <!-- รายชื่อเพื่อน -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Management Modal (สำหรับผู้ปกครอง) -->
+    <div class="modal" id="studentManagementModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">จัดการข้อมูลนักเรียน</h3>
+                <button class="close-modal" onclick="closeStudentManagementModal()">&times;</button>
+            </div>
+            <div id="student-list">
+                <!-- รายชื่อนักเรียน -->
+            </div>
+            <button class="login-btn" onclick="openAddStudentForm()">เพิ่มนักเรียน</button>
+        </div>
+    </div>
+
+    <!-- Add/Edit Student Form Modal -->
+    <div class="modal" id="studentFormModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="student-form-title">เพิ่มนักเรียน</h3>
+                <button class="close-modal" onclick="closeStudentFormModal()">&times;</button>
+            </div>
+            <div class="form-group">
+                <label for="student-name">ชื่อนักเรียน</label>
+                <input type="text" id="student-name" placeholder="กรอกชื่อนักเรียน">
+            </div>
+            <div class="form-group">
+                <label for="student-school">โรงเรียน</label>
+                <input type="text" id="student-school" placeholder="กรอกชื่อโรงเรียน">
+            </div>
+            <div class="form-group">
+                <label for="student-grade">ระดับชั้น</label>
+                <input type="text" id="student-grade" placeholder="กรอกระดับชั้น">
+            </div>
+            <div class="form-group">
+                <label for="student-image">รูปภาพนักเรียน</label>
+                <input type="file" id="student-image" accept="image/*">
+                <div id="student-image-preview"></div>
+            </div>
+            <button class="login-btn" onclick="saveStudent()">บันทึก</button>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="modal" id="profileModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">โปรไฟล์</h3>
+                <button class="close-modal" onclick="closeProfileModal()">&times;</button>
+            </div>
+            <div class="profile-info">
+                <img id="profile-avatar" src="/image/profile.png" class="profile-avatar">
+                <h2 id="profile-name"></h2>
+                <p id="profile-role"></p>
+            </div>
+
+            <!-- Parent Profile Section -->
+            <div id="parent-profile-section" class="hidden">
+                <h4>ข้อมูลผู้ปกครอง</h4>
+                <p><strong>โทรศัพท์:</strong> <span id="parent-phone"></span></p>
+                <p><strong>ที่อยู่:</strong> <span id="parent-address"></span></p>
+            </div>
+
+            <!-- Student List Section -->
+            <div id="student-list-section" class="hidden">
+                <h4>นักเรียนในความดูแล</h4>
+                <div id="profile-student-list"></div>
+            </div>
+
+            <!-- Driver Profile Section -->
+            <div id="driver-profile-section" class="hidden">
+                <h4>ข้อมูลคนขับรถ</h4>
+                <p><strong>หมายเลขรถ:</strong> <span id="van-number"></span></p>
+                <p><strong>เส้นทาง:</strong> <span id="van-route"></span></p>
+            </div>
+
+            <!-- Teacher Profile Section -->
+            <div id="teacher-profile-section" class="hidden">
+                <h4>ข้อมูลคุณครู</h4>
+                <p><strong>โรงเรียน:</strong> <span id="teacher-school"></span></p>
+                <p><strong>ระดับชั้น:</strong> <span id="teacher-grade"></span></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="editProfileModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>แก้ไขโปรไฟล์</h3>
+                <span class="close-modal" onclick="closeEditProfileModal()">&times;</span>
+            </div>
+            <div class="form-group">
+                <label>ชื่อ</label>
+                <input type="text" id="edit-profile-name" value="${currentUser.name}">
+            </div>
+            <div class="form-group">
+                <label>เบอร์โทร</label>
+                <input type="text" id="edit-profile-phone" value="${currentUser.phone}">
+            </div>
+            <div class="form-group">
+                <label>ที่อยู่</label>
+                <textarea id="edit-profile-address">${currentUser.address}</textarea>
+            </div>
+
+            <!-- สำหรับคนขับรถ -->
+            <div id="driver-edit-fields" class="${currentUser.role === 'driver' ? '' : 'hidden'}">
+                <div class="form-group">
+                    <label>หมายเลขรถ</label>
+                    <input type="text" id="edit-van-number" value="${currentUser.vanNumber}">
+                </div>
+                <div class="form-group">
+                    <label>เส้นทาง</label>
+                    <input type="text" id="edit-van-route" value="${currentUser.vanRoute}">
+                </div>
+            </div>
+
+            <!-- สำหรับครู -->
+            <div id="teacher-edit-fields" class="${currentUser.role === 'teacher' ? '' : 'hidden'}">
+                <div class="form-group">
+                    <label>โรงเรียน</label>
+                    <input type="text" id="edit-school" value="${currentUser.school}">
+                </div>
+                <div class="form-group">
+                    <label>ระดับชั้น</label>
+                    <input type="text" id="edit-grade" value="${currentUser.grade}">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>รูปโปรไฟล์</label>
+                <input type="file" id="profile-image-upload" accept="image/*">
+                <div id="profile-image-preview">
+                    <img src="${currentUser.avatar || 'default-avatar.png'}" width="100">
+                </div>
+            </div>
+
+            <button class="login-btn" onclick="saveProfileChanges()">บันทึกการเปลี่ยนแปลง</button>
+        </div>
+    </div>
+
+    <!-- Mailbox Modal -->
+    <div class="modal" id="mailboxModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>กล่องจดหมาย</h3>
+                <button class="close-modal" onclick="closeMailbox()">&times;</button>
+            </div>
+            <div id="mail-list">
+                <p>ไม่มีข้อความ</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- โหลด Google Maps API -->
+    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap" async defer></script>
+
+    <script>
+        // ตรวจสอบการล็อกอินเมื่อหน้าเว็บโหลดเสร็จ
+        document.addEventListener('DOMContentLoaded', function () {
+            checkLoginStatus();
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+
+</html>
